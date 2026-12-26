@@ -47,14 +47,14 @@ Every standalone mark uses **strictly two colors per file**: one base ink plus o
 
 - **Functional accent rule:** The accent must answer *"The colored part is ___"* with an active mechanism (never trim or decoration). The active element must still read in grayscale via shape, position, scale, or negative space.
 - **Rare opacity tints:** Opacity tints of the two base colors are allowed only when tied to a specific mechanism (e.g., `hypertrace` `0.45` unverified edges; `ideamachine` `0.08`/`0.2` spark core).
-- **Open accent hue zones** (well separated from all 13 registered marks in Section 5): **burnt rust/terracotta**, **slate-cyan / steel-teal**, **olive / chartreuse**, and **deep slate-indigo**.
+- **Open accent hue zones** (well separated from all 12 registered marks in Section 5): **burnt rust/terracotta**, **slate-cyan / steel-teal**, **olive / chartreuse**, and **deep slate-indigo**.
 
 ## 3. SVG & Technical Constraints
 
 - **Canonical grid:** `viewBox="0 0 120 120" width="120" height="120"`. Minor optical shifts (`-4 0 128 128` on `compa`, `0 6 120 120` on `chimera-tts`) are allowed when an asymmetric silhouette needs optical centering.
 - **Two construction archetypes** (matched optical weight at `30 × 30` px):
   1. **Silhouette + Cutout:** One bold solid mass or interlocking pair (`compa`, `corral`, `chimera-tts`, `pen16`, `pigsty`) punctured by clean negative-space cutouts (`fill-rule="evenodd"` or `<mask maskUnits="userSpaceOnUse">`). An organic initial (`C` in `compa` and `corral`) is fine if it emerges naturally; never force lettering.
-  2. **Compact Diagram:** Circles, arcs, straight segments, bars, and terminal nodes (`prometheus-tsdb-reader`, `ideamachine`, `hearsay`, `hypertrace`, `backtalk`, `beanmachine`, `smells`). Use `2.5–4` unit strokes (`stroke-linecap="round" stroke-linejoin="round"`) for multi-branch/radial diagrams, or `5–7.5` unit strokes for single-object line glyphs.
+  2. **Compact Diagram:** Circles, arcs, straight segments, bars, and terminal nodes (`prometheus-tsdb-reader`, `ideamachine`, `hearsay`, `hypertrace`, `backtalk`, `smells`). Use `2.5–4` unit strokes (`stroke-linecap="round" stroke-linejoin="round"`) for multi-branch/radial diagrams, or `5–7.5` unit strokes for single-object line glyphs.
 - **Production mode (`pure_svg`):** Author clean geometric vector primitives directly on the `120 × 120` grid—do not raster-trace. Draft 3 structurally distinct monochrome concepts for the contact sheet first, wait for selection, then assign the functional accent hue pair.
 - **Forbidden ornament:** Tile frames on standalone marks, decorative rings/borders, gradients, drop shadows, faux texture, or generic AI sparkles.
 - **Universal SVG hygiene:**
@@ -104,17 +104,16 @@ Existing verified marks establishing visual weight and palette separation:
 | `chimera-tts` | `lowmag.cc` | Profile + trace | `#D63F9E` | `#FF73CF` | Solid head profile with speech/input bars; accent traces the internal vocal-tract airway. |
 | `pen16` | Repo only | Mass + trace | `#D33A52` | `#E8475F` | Round lock plate with keyhole + angled lockpick; accent marks the pick's grip dot. |
 | `pigsty` | Repo only | Mass + cutouts | `#D4446A` | `#F27999` | Pig snout with ears and slot left nostril; accent fills the right-nostril checkmark badge. |
-| `beanmachine` * | Repo only | Pegs + histogram | `#2563EB` | `#3B82F6` | Galton pegs over 5 distribution bars; accent highlights the single falling bean. |
 | `smells` * | Repo only | Line glyph + fill | `#C026D3` | `#D946EF` | Benzene-ring atomizer flacon; accent fills the perfume pool and 3-dot mist triangle. |
 
-*\*Known legacy drift to avoid repeating: `beanmachine` and `smells` used `128 × 128` + `#1A1A1A`/`#E5E2D9` without `role`/`aria-label`; `pen16` painted its keyhole in `#FFFFFF`/`#1A1918` instead of a transparent mask cutout.*
+*\*Known legacy drift to avoid repeating: `smells` used `128 × 128` + `#1A1A1A`/`#E5E2D9` without `role`/`aria-label`; `pen16` painted its keyhole in `#FFFFFF`/`#1A1918` instead of a transparent mask cutout.*
 
 ## 6. Review Rubric
 
 All items must pass before committing generated assets:
 
 - [ ] **Accent sentence:** Finish *"The colored part is ___."* If the answer is *"trim"* or *"decoration"*, reassign it.
-- [ ] **Palette separation:** New accent hue separates cleanly from all 13 registered marks in Section 5.
+- [ ] **Palette separation:** New accent hue separates cleanly from all 12 registered marks in Section 5.
 - [ ] **Grayscale survival:** Render in monochrome (`#1A1918` only). Does the active feature still read via shape, position, scale, or negative space?
 - [ ] **`30 × 30` px parity:** Render beside `compa`, `hypertrace`, and `chimera-tts` at `30 × 30` px on `#FCFBF7` (light) and `#1B1A18` + `#0D1117` (dark). Visual weight must match—neither spiderweb nor heavy blot.
 - [ ] **`120 × 120` & `16 × 16` check:** Inspect `120 px` for clipped caps, stray vertices, or haloed cutouts; verify `16 px` silhouette survival (emit thickened `favicon.svg` if diagram strokes drop under `1 px`).
